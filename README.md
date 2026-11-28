@@ -122,6 +122,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0907-sum-of-subarray-minimums](https://github.com/aka-umang/leetcode_ques/tree/master/0907-sum-of-subarray-minimums) |
 | [0918-maximum-sum-circular-subarray](https://github.com/aka-umang/leetcode_ques/tree/master/0918-maximum-sum-circular-subarray) |
 | [0931-minimum-falling-path-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0931-minimum-falling-path-sum) |
+| [0935-knight-dialer](https://github.com/aka-umang/leetcode_ques/tree/master/0935-knight-dialer) |
 | [0968-binary-tree-cameras](https://github.com/aka-umang/leetcode_ques/tree/master/0968-binary-tree-cameras) |
 | [1137-n-th-tribonacci-number](https://github.com/aka-umang/leetcode_ques/tree/master/1137-n-th-tribonacci-number) |
 | [1269-number-of-ways-to-stay-in-the-same-place-after-some-steps](https://github.com/aka-umang/leetcode_ques/tree/master/1269-number-of-ways-to-stay-in-the-same-place-after-some-steps) |
