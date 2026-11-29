@@ -4,27 +4,30 @@ public:
     
     int solve(const vector<int>&nums){     
         vector<int>next(2,-1);
-        next[1]=0;
-        next[0]=INT_MIN;
+        int next_1=0;
+        int next_0=INT_MIN;
+      
         
         for(int i=n-1;i>=0;i--){
-            vector<int>curr(2,-1);
+            int curr_1=0;
+            int curr_0=0;
             for(int pick=1;pick>=0;pick--){
                 if(pick){
-                    int pickIn=next[1];
+                    int pickIn=next_1;
                     int stop=0;
-                    curr[pick]= max(nums[i]+pickIn , stop);
+                    curr_1= max(nums[i]+pickIn , stop);
                 }
                 else{
-                    int fromCurr=next[1];
-                    int fromNext=next[0];
-                    curr[pick]= max(nums[i]+fromCurr,fromNext);
+                    int fromCurr=next_1;
+                    int fromNext=next_0;
+                    curr_0= max(nums[i]+fromCurr,fromNext);
                 }
             }
-            swap(next,curr);
+            swap(next_1,curr_1);
+            swap(next_0,curr_0);
         }
 
-        return next[0];
+        return next_0;
     }
 
     int maxSubArray(vector<int>& nums) {
