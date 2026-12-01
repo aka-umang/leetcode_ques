@@ -1,23 +1,30 @@
 class Solution {
 public:
+    int n;
+    
+    int solve(vector<int>& arr, int i, bool pick, int sum, int len){
+        if(i==n){
+            return (pick && (len&1)==1)?sum:0;
+        }
+
+        if(pick){
+            int pickIn=solve(arr,i+1,true,sum+arr[i],len+1);
+            int stop=sum;
+
+            int ans=pickIn;
+            if(len&1) ans+=stop;
+            return ans;
+        }
+        else{
+            int fromCurr=solve(arr,i+1,true,arr[i],1);
+            int fromNext=solve(arr,i+1,false,0,0);
+            return fromCurr+fromNext;
+        }
+    }
+
     int sumOddLengthSubarrays(vector<int>& arr) {
-        int n=arr.size();
-        vector<int>prefix(n,0);
-        prefix[0]=arr[0];
+        n=arr.size();
 
-        for(int i=1;i<n;i++){
-            prefix[i]=prefix[i-1]+arr[i];
-        }
-
-        int ans=0;
-        for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                if((j-i+1)%2){ //odd
-                    ans+=prefix[j];
-                    if(i!=0) ans-=prefix[i-1];
-                }
-            }
-        }
-        return ans;
+        return solve(arr,0,false,0,0);
     }
 };
