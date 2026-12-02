@@ -6,16 +6,10 @@ public:
 
         vector<vector<vector<int>>>dp(n+1,
             vector<vector<int>>(2,
-                vector<int>(maxi+1,-1)
+                vector<int>(maxi+1,0)
             )
         );
 
-        for(int pick=0;pick<=1;pick++){
-            for(int prev=0;prev<=maxi;prev++){
-                dp[n][pick][prev]=0;
-            }
-        }
-       
         for(int i=n-1;i>=0;i--){
             for(int pick=1;pick>=0;pick--){
                 for(int prev=maxi;prev>=0;prev--){
