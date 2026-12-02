@@ -2,34 +2,45 @@ class Solution {
 public:
     int n;
     
-    int solve(vector<vector<vector<int>>>&dp,vector<int>& nums, int i, bool pick, int prev){
-        if(i==n) return 0;
-        if(dp[i][pick][prev]!=-1) return dp[i][pick][prev];
+    int solve(vector<int>& nums, int maxi){
 
-        if(pick){
-            int pickIn=0;
-            if(prev<nums[i]){
-                pickIn=nums[i]+solve(dp,nums,i+1,true,nums[i]);
+        vector<vector<vector<int>>>dp(n+1,
+            vector<vector<int>>(2,
+                vector<int>(maxi+1,-1)
+            )
+        );
+
+        for(int pick=0;pick<=1;pick++){
+            for(int prev=0;prev<=maxi;prev++){
+                dp[n][pick][prev]=0;
             }
-            return dp[i][pick][prev]=pickIn;
         }
-        else{
-            int fromCurr=nums[i]+solve(dp,nums,i+1,true,nums[i]);
-            int fromNext=solve(dp,nums,i+1,false,0);
-            return dp[i][pick][prev]= max(fromCurr,fromNext);
+       
+        for(int i=n-1;i>=0;i--){
+            for(int pick=1;pick>=0;pick--){
+                for(int prev=maxi;prev>=0;prev--){
+                    if(pick){
+                        int pickIn=0;
+                        if(prev<nums[i]){
+                            pickIn=nums[i]+dp[i+1][1][nums[i]];
+                        }
+                        dp[i][pick][prev]=pickIn;
+                    }
+                    else{
+                        int fromCurr=nums[i]+dp[i+1][1][nums[i]];
+                        int fromNext=dp[i+1][0][0];
+                        dp[i][pick][prev]= max(fromCurr,fromNext);
+                    }
+                }
+            }
         }
+        return dp[0][0][0];
     }
 
     int maxAscendingSum(vector<int>& nums) {
         n=nums.size();
         int maxi=*max_element(nums.begin(),nums.end());
 
-        vector<vector<vector<int>>>dp(n,
-            vector<vector<int>>(2,
-                vector<int>(maxi+1,-1)
-            )
-        );
-
-        return solve(dp,nums,0,false,0);
+        return solve(nums,maxi);
     }
 };
