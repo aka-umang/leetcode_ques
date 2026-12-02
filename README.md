@@ -35,6 +35,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1463-cherry-pickup-ii](https://github.com/aka-umang/leetcode_ques/tree/master/1463-cherry-pickup-ii) |
 | [1569-number-of-ways-to-reorder-array-to-get-same-bst](https://github.com/aka-umang/leetcode_ques/tree/master/1569-number-of-ways-to-reorder-array-to-get-same-bst) |
 | [1588-sum-of-all-odd-length-subarrays](https://github.com/aka-umang/leetcode_ques/tree/master/1588-sum-of-all-odd-length-subarrays) |
+| [1800-maximum-ascending-subarray-sum](https://github.com/aka-umang/leetcode_ques/tree/master/1800-maximum-ascending-subarray-sum) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/aka-umang/leetcode_ques/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [1937-maximum-number-of-points-with-cost](https://github.com/aka-umang/leetcode_ques/tree/master/1937-maximum-number-of-points-with-cost) |
 | [1981-minimize-the-difference-between-target-and-chosen-elements](https://github.com/aka-umang/leetcode_ques/tree/master/1981-minimize-the-difference-between-target-and-chosen-elements) |
