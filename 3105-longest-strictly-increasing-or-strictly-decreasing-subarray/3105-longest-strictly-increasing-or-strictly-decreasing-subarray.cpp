@@ -3,26 +3,41 @@ public:
     int n;
     int si;
 
-    int solve(vector<vector<vector<int>>>&dp,vector<int>& nums,int i, bool pick, int prev){
-        
-        if(i==n) return 0;
-        if(dp[i][pick][prev]!=-1) return dp[i][pick][prev];
+    int solve(vector<int>& nums,int &maxi){
+         vector<vector<vector<int>>>dp(n+1,
+            vector<vector<int>>(2,
+                vector<int>(maxi+1,-1)
+            )
+        );
 
-        if(pick){
-            int pickIn=0;
-            if(si && nums[i]>prev){
-                pickIn=1+solve(dp,nums,i+1,true,nums[i]);
+        for(int pick=0;pick<=1;pick++){
+            for(int prev=0;prev<=maxi;prev++){
+                dp[n][pick][prev]=0;
             }
-            else if(!si && nums[i]<prev){
-                pickIn=1+solve(dp,nums,i+1,true,nums[i]);
+        }
+         
+        for(int i=n-1;i>=0;i--){
+            for(int pick=1;pick>=0;pick--){
+                for(int prev=maxi;prev>=0;prev--){
+                    if(pick){
+                        int pickIn=0;
+                        if(si && nums[i]>prev){
+                            pickIn=1+dp[i+1][1][nums[i]];
+                        }
+                        else if(!si && nums[i]<prev){
+                            pickIn=1+dp[i+1][1][nums[i]];
+                        }
+                        dp[i][pick][prev]= pickIn;
+                    }
+                    else{
+                        int fromCurr=1+dp[i+1][1][nums[i]];
+                        int fromNext=dp[i+1][0][0];
+                        dp[i][pick][prev]= max(fromCurr,fromNext);
+                    }
+                }
             }
-            return dp[i][pick][prev]= pickIn;
         }
-        else{
-            int fromCurr=1+solve(dp,nums,i+1,true,nums[i]);
-            int fromNext=solve(dp,nums,i+1,false,0);
-            return dp[i][pick][prev]= max(fromCurr,fromNext);
-        }
+        return dp[0][0][0];
     }
 
     int longestMonotonicSubarray(vector<int>& nums) {
@@ -30,20 +45,12 @@ public:
         int maxi=*max_element(nums.begin(),nums.end());
 
         si=true;
-        vector<vector<vector<int>>>dp1(n,
-            vector<vector<int>>(2,
-                vector<int>(maxi+1,-1)
-            )
-        );
-        int strictInc=solve(dp1,nums,0,false,0);
+       
+        int strictInc=solve(nums,maxi);
 
         si=false;
-        vector<vector<vector<int>>>dp2(n,
-            vector<vector<int>>(2,
-                vector<int>(maxi+1,-1)
-            )
-        );
-        int strictDec=solve(dp2,nums,0,false,0);
+       
+        int strictDec=solve(nums,maxi);
         
         return max(strictInc,strictDec);
     }
