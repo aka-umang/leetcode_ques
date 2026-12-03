@@ -4,40 +4,39 @@ public:
     int si;
 
     int solve(vector<int>& nums,int &maxi){
-         vector<vector<vector<int>>>dp(n+1,
-            vector<vector<int>>(2,
-                vector<int>(maxi+1,-1)
-            )
+         
+        vector<vector<int>>next(2,
+            vector<int>(maxi+1,0)
+        );
+        
+        vector<vector<int>>curr(2,
+            vector<int>(maxi+1,0)
         );
 
-        for(int pick=0;pick<=1;pick++){
-            for(int prev=0;prev<=maxi;prev++){
-                dp[n][pick][prev]=0;
-            }
-        }
-         
+            
         for(int i=n-1;i>=0;i--){
             for(int pick=1;pick>=0;pick--){
                 for(int prev=maxi;prev>=0;prev--){
                     if(pick){
                         int pickIn=0;
                         if(si && nums[i]>prev){
-                            pickIn=1+dp[i+1][1][nums[i]];
+                            pickIn=1+next[1][nums[i]];
                         }
                         else if(!si && nums[i]<prev){
-                            pickIn=1+dp[i+1][1][nums[i]];
+                            pickIn=1+next[1][nums[i]];
                         }
-                        dp[i][pick][prev]= pickIn;
+                       curr[pick][prev]= pickIn;
                     }
                     else{
-                        int fromCurr=1+dp[i+1][1][nums[i]];
-                        int fromNext=dp[i+1][0][0];
-                        dp[i][pick][prev]= max(fromCurr,fromNext);
+                        int fromCurr=1+next[1][nums[i]];
+                        int fromNext=next[0][0];
+                        curr[pick][prev]= max(fromCurr,fromNext);
                     }
                 }
             }
+            swap(next,curr);
         }
-        return dp[0][0][0];
+        return next[0][0];
     }
 
     int longestMonotonicSubarray(vector<int>& nums) {
