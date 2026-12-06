@@ -1,31 +1,32 @@
 class Solution {
 public:
     int n;
-    
-    //O(N*N) O(N/2 + N*N)
-    bool solve_memo(vector<vector<int>>&dp, string& s, int i, int j){ //recursively check for pallin
-        if(i>=j) return true;
-        if(dp[i][j]!=-1) return dp[i][j];
-        if(s[i]==s[j]){
-            return dp[i][j]= solve_memo(dp,s,i+1,j-1);
-        }
-        else {
-            return dp[i][j]= false;
-        }
-    }
 
-    int countSubstrings(string s) {
-        n=s.size();
-        int count=0;
-        
+    int solve(string& s){
         vector<vector<int>>dp(n,vector<int>(n,-1));
-        for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                if(solve_memo(dp,s,i,j)){
+        int count=0;
+
+        for(int i=n-1;i>=0;i--){
+            for(int j=n-1;j>=i;j--){
+                if(s[i]==s[j]){
+                    dp[i][j]= (i+1>=j-1)? true : dp[i+1][j-1];
+                }
+                else {
+                    dp[i][j]= false;
+                }
+                
+                if(dp[i][j]){       
                     count++;
                 }
             }
         }
+        
         return count;
+    }
+
+    int countSubstrings(string s) {
+        n=s.size();
+       
+        return solve(s);
     }
 };
