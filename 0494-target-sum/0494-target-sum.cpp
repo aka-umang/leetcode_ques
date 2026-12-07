@@ -4,24 +4,31 @@ public:
     int Target;
     int arrSum;
 
-    int solve(vector<vector<int>>&dp,vector<int>& nums, int i, int sum){
-        if(i==n){
-            return (sum==Target)?1:0;
+    int solve(vector<int>& nums){
+        int Range=2*arrSum+1;
+        vector<vector<int>>dp(n+1,vector<int>(Range,-1));
+        
+        for(int sum=-arrSum; sum<=arrSum ;sum++){
+            dp[n][sum+arrSum]= (sum==Target)?1:0;
         }
-        if(dp[i][sum+arrSum]!=-1) return dp[i][sum+arrSum];
-        int plus=solve(dp,nums,i+1,sum+nums[i]);
-        int minus=solve(dp,nums,i+1,sum-nums[i]);
+       
+        for(int i=n-1;i>=0;i--){
+            for(int sum=-arrSum; sum<=arrSum ;sum++){
+                int idx1=sum+nums[i]+arrSum;
+                int idx2=sum-nums[i]+arrSum;
 
-        return dp[i][sum+arrSum] =plus+minus;
+                int plus=  (idx1>=0 && idx1<Range)? dp[i+1][idx1]: 0;
+                int minus= (idx2>=0 && idx2<Range)? dp[i+1][idx2]: 0;
+                dp[i][sum+arrSum] =plus+minus;
+            }
+        }
+        return dp[0][0+arrSum];
     }
 
     int findTargetSumWays(vector<int>& nums, int target) {
         Target=target;
         n=nums.size();
         arrSum=accumulate(nums.begin(),nums.end(),0);
-        int Range=2*arrSum+1;
-
-        vector<vector<int>>dp(n,vector<int>(Range,-1));
-        return solve(dp,nums,0,0);
+        return solve(nums);
     }
 };
