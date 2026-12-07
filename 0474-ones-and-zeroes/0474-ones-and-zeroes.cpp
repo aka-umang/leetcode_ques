@@ -7,7 +7,7 @@ public:
 
     int solve(vector<vector<vector<int>>> &dp,vector<string>& strs, int i, int ones, int zeroes){
         if(i==n){
-            return (ones<=N && zeroes<=M)?0:-1;
+            return (ones<=N && zeroes<=M)?0:INT_MIN;
         }
 
         if(dp[i][ones][zeroes]!=INT_MIN) return dp[i][ones][zeroes];
