@@ -21,6 +21,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0268-missing-number](https://github.com/aka-umang/leetcode_ques/tree/master/0268-missing-number) |
 | [0303-range-sum-query-immutable](https://github.com/aka-umang/leetcode_ques/tree/master/0303-range-sum-query-immutable) |
 | [0417-pacific-atlantic-water-flow](https://github.com/aka-umang/leetcode_ques/tree/master/0417-pacific-atlantic-water-flow) |
+| [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
 | [0542-01-matrix](https://github.com/aka-umang/leetcode_ques/tree/master/0542-01-matrix) |
 | [0718-maximum-length-of-repeated-subarray](https://github.com/aka-umang/leetcode_ques/tree/master/0718-maximum-length-of-repeated-subarray) |
 | [0735-asteroid-collision](https://github.com/aka-umang/leetcode_ques/tree/master/0735-asteroid-collision) |
@@ -121,6 +122,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0091-decode-ways](https://github.com/aka-umang/leetcode_ques/tree/master/0091-decode-ways) |
 | [0120-triangle](https://github.com/aka-umang/leetcode_ques/tree/master/0120-triangle) |
 | [0213-house-robber-ii](https://github.com/aka-umang/leetcode_ques/tree/master/0213-house-robber-ii) |
+| [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
 | [0542-01-matrix](https://github.com/aka-umang/leetcode_ques/tree/master/0542-01-matrix) |
 | [0552-student-attendance-record-ii](https://github.com/aka-umang/leetcode_ques/tree/master/0552-student-attendance-record-ii) |
 | [0576-out-of-boundary-paths](https://github.com/aka-umang/leetcode_ques/tree/master/0576-out-of-boundary-paths) |
@@ -337,6 +339,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0022-generate-parentheses](https://github.com/aka-umang/leetcode_ques/tree/master/0022-generate-parentheses) |
 | [0301-remove-invalid-parentheses](https://github.com/aka-umang/leetcode_ques/tree/master/0301-remove-invalid-parentheses) |
+| [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
 ## Simulation
 |  |
 | ------- |
@@ -473,4 +476,12 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0718-maximum-length-of-repeated-subarray](https://github.com/aka-umang/leetcode_ques/tree/master/0718-maximum-length-of-repeated-subarray) |
+## Knapsack Problem
+|  |
+| ------- |
+| [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
+## 0-1 Knapsack
+|  |
+| ------- |
+| [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
 <!---LeetCode Topics End-->
