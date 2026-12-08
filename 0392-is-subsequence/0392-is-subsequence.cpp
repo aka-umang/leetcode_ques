@@ -1,24 +1,33 @@
 class Solution {
 public:
     int ns,nt;
-    bool solve(vector<vector<int>>&dp,string &s, string &t ,int i, int j){
-        if(j==nt || i==ns){
-            return (i==ns)?true:false;
+    bool solve(string &s, string &t){
+        vector<int>next(nt+1,-1);
+        vector<int>curr(nt+1,-1);
+        
+        for(int j=0;j<=nt;j++){
+            next[j]=true;
         }
-        if(dp[i][j]!=-1) return dp[i][j];
-        bool notPick=solve(dp,s,t,i,j+1);
-        bool pick=(s[i]==t[j])?solve(dp,s,t,i+1,j+1): false;
+ 
+        for(int i=ns-1;i>=0;i--){
+            curr[nt]=false;
+            for(int j=nt-1;j>=0;j--){
 
-        return dp[i][j]= pick || notPick;
+                bool notPick=curr[j+1];
+                bool pick=(s[i]==t[j])?next[j+1]: false;
+
+                curr[j]= pick || notPick;
+            }
+            swap(next,curr);
+        }
+        return next[0];
     }
     
     bool isSubsequence(string s, string t) {
         ns=s.size(); 
         nt=t.size();
         
-        vector<vector<int>>dp(ns,
-            vector<int>(nt,-1)
-        );
-        return solve(dp,s,t,0,0); 
+
+        return solve(s,t); 
     }
 };
