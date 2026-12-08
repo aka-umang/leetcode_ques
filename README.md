@@ -19,6 +19,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0213-house-robber-ii](https://github.com/aka-umang/leetcode_ques/tree/master/0213-house-robber-ii) |
 | [0239-sliding-window-maximum](https://github.com/aka-umang/leetcode_ques/tree/master/0239-sliding-window-maximum) |
 | [0268-missing-number](https://github.com/aka-umang/leetcode_ques/tree/master/0268-missing-number) |
+| [0300-longest-increasing-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0300-longest-increasing-subsequence) |
 | [0303-range-sum-query-immutable](https://github.com/aka-umang/leetcode_ques/tree/master/0303-range-sum-query-immutable) |
 | [0417-pacific-atlantic-water-flow](https://github.com/aka-umang/leetcode_ques/tree/master/0417-pacific-atlantic-water-flow) |
 | [0474-ones-and-zeroes](https://github.com/aka-umang/leetcode_ques/tree/master/0474-ones-and-zeroes) |
@@ -68,6 +69,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0004-median-of-two-sorted-arrays](https://github.com/aka-umang/leetcode_ques/tree/master/0004-median-of-two-sorted-arrays) |
 | [0222-count-complete-tree-nodes](https://github.com/aka-umang/leetcode_ques/tree/master/0222-count-complete-tree-nodes) |
 | [0268-missing-number](https://github.com/aka-umang/leetcode_ques/tree/master/0268-missing-number) |
+| [0300-longest-increasing-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0300-longest-increasing-subsequence) |
 | [0718-maximum-length-of-repeated-subarray](https://github.com/aka-umang/leetcode_ques/tree/master/0718-maximum-length-of-repeated-subarray) |
 | [1011-capacity-to-ship-packages-within-d-days](https://github.com/aka-umang/leetcode_ques/tree/master/1011-capacity-to-ship-packages-within-d-days) |
 | [1146-snapshot-array](https://github.com/aka-umang/leetcode_ques/tree/master/1146-snapshot-array) |
@@ -127,6 +129,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0091-decode-ways](https://github.com/aka-umang/leetcode_ques/tree/master/0091-decode-ways) |
 | [0120-triangle](https://github.com/aka-umang/leetcode_ques/tree/master/0120-triangle) |
 | [0213-house-robber-ii](https://github.com/aka-umang/leetcode_ques/tree/master/0213-house-robber-ii) |
+| [0300-longest-increasing-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0300-longest-increasing-subsequence) |
 | [0392-is-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0392-is-subsequence) |
 | [0474-ones-and-zeroes](https://github.com/aka-umang/leetcode_ques/tree/master/0474-ones-and-zeroes) |
 | [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
@@ -502,4 +505,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [1143-longest-common-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/1143-longest-common-subsequence) |
+## Longest Increasing Subsequence
+|  |
+| ------- |
+| [0300-longest-increasing-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0300-longest-increasing-subsequence) |
 <!---LeetCode Topics End-->
