@@ -5,22 +5,30 @@ public:
     vector<int>count_1;
     vector<int>count_0;
 
-    int solve(vector<vector<vector<int>>> &dp,vector<string>& strs, int i, int ones, int zeroes){
-        if(i==n){
-            return (ones<=N && zeroes<=M)?0:INT_MIN;
+    int solve(vector<string>& strs){
+        
+        vector<vector<vector<int>>>dp(n+1,
+            vector<vector<int>>(N+1,
+                vector<int>(M+1,0)
+            )
+        );
+       
+        for(int i=n-1;i>=0;i--){
+            for(int ones=N;ones>=0;ones--){
+                for(int zeroes=M;zeroes>=0;zeroes--){
+                    int new_ones=ones+count_1[i];
+                    int new_zeroes=zeroes+count_0[i];
+
+                    int pick=(new_ones<=N && new_zeroes<=M)? dp[i+1][new_ones][new_zeroes]: -1;
+                    int notPick=dp[i+1][ones][zeroes];
+
+                    if(pick!=-1) pick++;
+
+                    dp[i][ones][zeroes]=max(pick,notPick);
+                }
+            }
         }
-
-        if(dp[i][ones][zeroes]!=INT_MIN) return dp[i][ones][zeroes];
-
-        int new_ones=ones+count_1[i];
-        int new_zeroes=zeroes+count_0[i];
-
-        int pick=(new_ones<=N && new_zeroes<=M)? solve(dp,strs,i+1,new_ones,new_zeroes): -1;
-        int notPick=solve(dp,strs,i+1,ones,zeroes);
-
-        if(pick!=-1) pick++;
-
-        return dp[i][ones][zeroes]=max(pick,notPick);
+        return dp[0][0][0];
     }
 
     int findMaxForm(vector<string>& strs, int m_0, int n_1) {
@@ -48,6 +56,6 @@ public:
             )
         );
 
-        return solve(dp,strs,0,0,0);
+        return solve(strs);
     }
 };
