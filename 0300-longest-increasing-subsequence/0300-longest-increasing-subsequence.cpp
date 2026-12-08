@@ -1,24 +1,25 @@
 class Solution {
 public:
     int n;
- 
-    int solve(vector<vector<int>>&dp,vector<int>& nums, int i, int prevIdx){
-        if(i==n) return 0;
-        if(dp[i][prevIdx]!=-1) return dp[i][prevIdx];
+    int solve(vector<int>& nums){
+        vector<int>next(n+1,0);
+        vector<int>curr(n+1,0);
 
-        int notPick=solve(dp,nums,i+1,prevIdx);
-        int pick=(prevIdx==n || nums[prevIdx]<nums[i])? 1+solve(dp,nums,i+1,i):0;
-        
-        return dp[i][prevIdx]= max(pick,notPick);
+        for(int i=n-1;i>=0;i--){
+            
+            for(int prevIdx=0;prevIdx<=n;prevIdx++){
+                int notPick=next[prevIdx];
+                int pick=(prevIdx==n || nums[prevIdx]<nums[i])? 1+next[i]:0;
+                
+                curr[prevIdx]= max(pick,notPick);
+            }
+            swap(next,curr);
+        }
+        return next[n];
     }
 
     int lengthOfLIS(vector<int>& nums) {
         n=nums.size();
-       
-        vector<vector<int>>dp(n,
-            vector<int>(n+1,-1)
-        );
-
-        return solve(dp,nums,0,n);
+        return solve(nums);
     }
 };
