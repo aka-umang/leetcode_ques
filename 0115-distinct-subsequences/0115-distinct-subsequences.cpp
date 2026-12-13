@@ -1,23 +1,30 @@
 class Solution {
 public:
     int n,m;
-    int solve(vector<vector<int>>&dp,string& s,string& t, int i, int j){
-        if(i==n) return 1;
-        if(j==m) return 0;
-        if(dp[i][j]!=-1) return dp[i][j];
-        int notPick=solve(dp,s,t,i,j+1);
-        int pick=(s[i]==t[j])?
-                    solve(dp,s,t,i+1,j+1):
-                    0;
-        return dp[i][j]= pick+notPick;
+    typedef long long ll;
+    int solve(string& s,string& t){
+        
+        vector<vector<ll>>dp(n+1,
+            vector<ll>(m+1,0)
+        );
+ 
+        for(int j=0;j<=m;j++)   dp[n][j]=1;
+
+        for(int i=n-1;i>=0;i--){
+            for(int j=m-1;j>=0;j--){
+                int notPick=dp[i][j+1];
+                int pick=(s[i]==t[j])?
+                            dp[i+1][j+1]:
+                            0;
+                dp[i][j]= 1LL*pick+notPick;
+            }
+        }
+        return dp[0][0];
     }
 
     int numDistinct(string s, string t) {
         n=t.size();
         m=s.size();
-        vector<vector<int>>dp(n,
-            vector<int>(m,-1)
-        );
-        return solve(dp,t,s,0,0);
+        return solve(t,s);
     }
 };
