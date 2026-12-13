@@ -65,6 +65,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3742-maximum-path-score-in-a-grid](https://github.com/aka-umang/leetcode_ques/tree/master/3742-maximum-path-score-in-a-grid) |
 | [3882-minimum-xor-path-in-a-grid](https://github.com/aka-umang/leetcode_ques/tree/master/3882-minimum-xor-path-in-a-grid) |
 | [3886-sum-of-sortable-integers](https://github.com/aka-umang/leetcode_ques/tree/master/3886-sum-of-sortable-integers) |
+| [3891-minimum-increase-to-maximize-special-indices](https://github.com/aka-umang/leetcode_ques/tree/master/3891-minimum-increase-to-maximize-special-indices) |
 ## Binary Search
 |  |
 | ------- |
@@ -167,6 +168,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2915-length-of-the-longest-subsequence-that-sums-to-target](https://github.com/aka-umang/leetcode_ques/tree/master/2915-length-of-the-longest-subsequence-that-sums-to-target) |
 | [3742-maximum-path-score-in-a-grid](https://github.com/aka-umang/leetcode_ques/tree/master/3742-maximum-path-score-in-a-grid) |
 | [3882-minimum-xor-path-in-a-grid](https://github.com/aka-umang/leetcode_ques/tree/master/3882-minimum-xor-path-in-a-grid) |
+| [3891-minimum-increase-to-maximize-special-indices](https://github.com/aka-umang/leetcode_ques/tree/master/3891-minimum-increase-to-maximize-special-indices) |
 ## Recursion
 |  |
 | ------- |
@@ -196,6 +198,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0974-subarray-sums-divisible-by-k](https://github.com/aka-umang/leetcode_ques/tree/master/0974-subarray-sums-divisible-by-k) |
 | [1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons](https://github.com/aka-umang/leetcode_ques/tree/master/1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons) |
 | [1588-sum-of-all-odd-length-subarrays](https://github.com/aka-umang/leetcode_ques/tree/master/1588-sum-of-all-odd-length-subarrays) |
+| [3891-minimum-increase-to-maximize-special-indices](https://github.com/aka-umang/leetcode_ques/tree/master/3891-minimum-increase-to-maximize-special-indices) |
 ## Sliding Window
 |  |
 | ------- |
@@ -398,6 +401,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2897-apply-operations-on-array-to-maximize-sum-of-squares](https://github.com/aka-umang/leetcode_ques/tree/master/2897-apply-operations-on-array-to-maximize-sum-of-squares) |
 | [3723-maximize-sum-of-squares-of-digits](https://github.com/aka-umang/leetcode_ques/tree/master/3723-maximize-sum-of-squares-of-digits) |
 | [3727-maximum-alternating-sum-of-squares](https://github.com/aka-umang/leetcode_ques/tree/master/3727-maximum-alternating-sum-of-squares) |
+| [3891-minimum-increase-to-maximize-special-indices](https://github.com/aka-umang/leetcode_ques/tree/master/3891-minimum-increase-to-maximize-special-indices) |
 ## Bit Manipulation
 |  |
 | ------- |
