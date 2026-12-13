@@ -4,24 +4,29 @@ public:
     int n;
 
     pair<ll,ll> solve(vector<ll>& cost ){
-        vector<pair<ll,ll>>dp(n+1,{0,0});
-        
-        for(int i=n-2;i>=0;i--){
-            auto [si1,op1]=dp[i+2];
-            auto [si2,op2]=dp[i+1];
+       
+        pair<ll,ll>i_plus_1={0,0};
+        pair<ll,ll>i_plus_2={0,0};
+        pair<ll,ll>i_={0,0};
+
+        for(int i=n-2;i>=1;i--){
+            auto [si1,op1]=i_plus_2;
+            auto [si2,op2]=i_plus_1;
 
             if(si1+1>si2){
-                dp[i]= {si1+1,cost[i]+op1};
+                i_= {si1+1,cost[i]+op1};
             }
             else if(si1+1<si2){
-                dp[i]= {si2,op2};
+                i_= {si2,op2};
             }
             else{
                 long long mini=min(cost[i]+op1,op2);
-                dp[i]= {si2,mini};
+                i_= {si2,mini};
             }
+            i_plus_2=i_plus_1;
+            i_plus_1=i_;
         }
-        return dp[1];
+        return i_;
     }
     
     long long minIncrease(vector<int>& nums) {
