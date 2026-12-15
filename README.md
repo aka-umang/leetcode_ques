@@ -103,6 +103,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0392-is-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0392-is-subsequence) |
 | [0402-remove-k-digits](https://github.com/aka-umang/leetcode_ques/tree/master/0402-remove-k-digits) |
 | [0474-ones-and-zeroes](https://github.com/aka-umang/leetcode_ques/tree/master/0474-ones-and-zeroes) |
+| [0516-longest-palindromic-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0516-longest-palindromic-subsequence) |
 | [0639-decode-ways-ii](https://github.com/aka-umang/leetcode_ques/tree/master/0639-decode-ways-ii) |
 | [0647-palindromic-substrings](https://github.com/aka-umang/leetcode_ques/tree/master/0647-palindromic-substrings) |
 | [0678-valid-parenthesis-string](https://github.com/aka-umang/leetcode_ques/tree/master/0678-valid-parenthesis-string) |
@@ -138,6 +139,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0392-is-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0392-is-subsequence) |
 | [0474-ones-and-zeroes](https://github.com/aka-umang/leetcode_ques/tree/master/0474-ones-and-zeroes) |
 | [0494-target-sum](https://github.com/aka-umang/leetcode_ques/tree/master/0494-target-sum) |
+| [0516-longest-palindromic-subsequence](https://github.com/aka-umang/leetcode_ques/tree/master/0516-longest-palindromic-subsequence) |
 | [0542-01-matrix](https://github.com/aka-umang/leetcode_ques/tree/master/0542-01-matrix) |
 | [0552-student-attendance-record-ii](https://github.com/aka-umang/leetcode_ques/tree/master/0552-student-attendance-record-ii) |
 | [0576-out-of-boundary-paths](https://github.com/aka-umang/leetcode_ques/tree/master/0576-out-of-boundary-paths) |
