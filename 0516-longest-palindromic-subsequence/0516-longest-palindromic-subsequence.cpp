@@ -3,30 +3,29 @@ class Solution {
 public:
     int n;
     int solve(string &s) {
-        
-        vector<vector<int>>dp(n+1,
-            vector<int>(n+1,0)
-        );
 
-        for(int i=0;i<n;i++){
-           dp[i][i]=1;
-        }
+        vector<int>next(n+1,0);
 
         for(int i=n-1;i>=0;i--){
+            
+            vector<int>curr(n+1,0);
+            curr[i]=1;
             for(int j=i+1;j<n;j++){
                
                 int count = 0;
                 if(s[i] == s[j]) {
-                    count = 2 + dp[i+1][j-1];
+                    count = 2 + next[j-1];
                 }
 
-                int noSkip1 = dp[i+1][j];
-                int noSkip2 = dp[i][j-1];
+                int noSkip1 = next[j];
+                int noSkip2 = curr[j-1];
 
-                dp[i][j]= max({count, noSkip1, noSkip2});
+               curr[j]= max({count, noSkip1, noSkip2});
             }
+            swap(next,curr);
         }
-        return dp[0][n-1];
+
+        return next[n-1];
     }
 
     int longestPalindromeSubseq(string s) {
