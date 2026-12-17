@@ -2,25 +2,25 @@ class Solution {
 public:
     int n;
     int solve(string &s){
-        vector<vector<int>>dp(n,vector<int>(n,0));
         
-        for(int i=0;i<n;i++){
-            dp[i][i]=1;
-        }
-      
+        vector<int>next(n,0);        
+        
         for(int i=n-1;i>=0;i--){
+            vector<int>curr(n,0); 
+            curr[i]=1; 
             for(int j=i+1;j<n;j++){
                 
                 int mila=0;
                 if(s[i]==s[j]){
-                    mila=2+dp[i+1][j-1];
+                    mila=2+next[j-1];
                 }
-                mila=max(mila,dp[i+1][j]);
-                mila=max(mila,dp[i][j-1]);
-                dp[i][j]=mila;
+                mila=max(mila,next[j]);
+                mila=max(mila,curr[j-1]);
+                curr[j]=mila;
             }
+            swap(curr,next);
         }
-        return dp[0][n-1];
+        return next[n-1];
     }
     
     int minInsertions(string s) {
