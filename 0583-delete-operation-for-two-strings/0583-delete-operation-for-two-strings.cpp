@@ -3,28 +3,23 @@ public:
     int n,m;
     
     int lcs(string& s,string& t){ 
-        vector<vector<int>>dp(n+1,vector<int>(m+1,-1));
+        vector<int>next(m+1,0);
 
-        for(int j=0;j<=m;j++){
-            dp[n][j]=0;
-        }
-        for(int i=0;i<=n;i++){
-            dp[i][m]=0;
-        }
-      
         for(int i=n-1;i>=0;i--){
+            vector<int>curr(m+1,0);
             for(int j=m-1;j>=0;j--){
                 if(s[i]==t[j]){
-                    dp[i][j]= 2+dp[i+1][j+1];
+                    curr[j]= 2+next[j+1];
                 }
                 else{
-                    int l1=dp[i][j+1];
-                    int l2=dp[i+1][j];
-                    dp[i][j]= max(l1,l2);
+                    int l1=curr[j+1];
+                    int l2=next[j];
+                    curr[j]= max(l1,l2);
                 }
             }
+            swap(next,curr);
         }
-        return dp[0][0];
+        return next[0];
     }
 
     int minDistance(string word1, string word2) {
