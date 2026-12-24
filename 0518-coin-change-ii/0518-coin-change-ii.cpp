@@ -2,21 +2,23 @@ class Solution {
 public:
     int n;
     
-    int solve(vector<vector<int>>&dp,int idx,int target,vector<int>& coins){
-        if(target<0) return 0;
-        if(target==0) return 1;
-        if(idx==n) return 0;
+    int solve(vector<int>& coins,int amount){
+        vector<vector<unsigned int>>dp(n+1,vector<unsigned int>(amount+1,0));
 
-        if(dp[idx][target]!=-1) return dp[idx][target];
+        for(int idx=0;idx<=n;idx++) dp[idx][0]=1;
 
-        int take=solve(dp,idx,target-coins[idx],coins);
-        int notTake=solve(dp,idx+1,target,coins);
-        return dp[idx][target]=take+notTake;
+        for(int idx=n-1;idx>=0;idx--){
+            for(int target=0;target<=amount;target++){
+                unsigned int take=(target>=coins[idx])? dp[idx][target-coins[idx]]: 0;
+                unsigned int notTake=dp[idx+1][target];
+                dp[idx][target]=take+notTake;
+            }
+        }
+        return dp[0][amount];
     }
 
     int change(int amount, vector<int>& coins) {
         n=coins.size();
-        vector<vector<int>>dp(n,vector<int>(amount+1,-1));
-        return solve(dp,0,amount,coins);
+        return solve(coins,amount);
     }
 };
